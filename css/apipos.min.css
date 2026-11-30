@@ -135,7 +135,7 @@ textarea{resize:vertical;}
 --apierp-ui-muted:var(--text-muted);
 --apierp-ui-heading:var(--blue);
 --apierp-ui-border:var(--border);
---apierp-ui-accent:#b63e00;
+--apierp-ui-accent:var(--orange);
 --apierp-ui-success:var(--green);
 }
 
@@ -4261,6 +4261,304 @@ margin-top: 20px;
 text-align: center;
 }
 
+/* MODAL NOTIFICACIONES Y CONFIGURACION DE STICKERS */
+#detalleModalNotifications{
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+border:1px solid var(--apierp-ui-border);
+border-radius:var(--radius-lg);
+box-shadow:none;
+}
+
+#detalleModalNotifications :is(h1,h2,h3,h4,h5,h6){
+font-family:var(--heading-font);
+color:var(--apierp-ui-heading);
+}
+
+#detalleModalNotifications #closeModalNotifications{
+color:var(--apierp-ui-heading);
+}
+
+#detalleModalNotifications #closeModalNotifications:hover{
+color:var(--apierp-ui-accent);
+}
+
+#detalleModalNotifications .apipos_carouselPlaceholder{
+color:var(--apierp-ui-heading);
+}
+
+#detalleModalNotifications .carousel :is(.carousel-prev,.carousel-next) .apierp_icon{
+color:var(--apierp-ui-accent);
+}
+
+#detalleModalNotifications .barcode-config-form{
+display:flex;
+flex-direction:column;
+gap:12px;
+font-family:var(--default-font);
+font-size:14px;
+color:var(--apierp-ui-text);
+padding:12px;
+margin-top:8px;
+border:1px solid var(--apierp-ui-border);
+border-radius:var(--radius-md);
+background:var(--apierp-ui-surface);
+position:relative;
+min-width:0;
+}
+
+.barcode-config-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:4px;
+}
+
+.barcode-config-title{
+font-family:var(--heading-font);
+font-weight:700;
+font-size:15px;
+color:var(--apierp-ui-heading);
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.barcode-config-title span.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--orange);
+flex-shrink:0;
+}
+
+.barcode-config-badge{
+font-size:11px;
+padding:3px 8px;
+border:1px solid var(--apierp-ui-border);
+border-radius:999px;
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-accent);
+font-weight:700;
+}
+
+.barcode-config-hint{
+font-size:12px;
+color:var(--apierp-ui-muted);
+}
+
+.barcode-config-row{
+display:flex;
+gap:12px;
+align-items:center;
+margin-bottom:4px;
+}
+
+.barcode-config-row label{
+min-width:130px;
+font-weight:700;
+font-size:13px;
+color:var(--apierp-ui-text);
+text-align:left;
+}
+
+.barcode-config-row .field{
+flex:1;
+min-width:0;
+}
+
+.barcode-config-grid,
+.barcode-bar-opts{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:10px;
+margin-top:4px;
+}
+
+.barcode-config-grid > div,
+.barcode-bar-opts > div{
+display:flex;
+flex-direction:column;
+gap:4px;
+min-width:0;
+}
+
+.barcode-config-grid label,
+.barcode-bar-opts label{
+font-size:11px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:.03em;
+color:var(--apierp-ui-muted);
+overflow-wrap:anywhere;
+}
+
+#detalleModalNotifications .barcode-config-form :is(input[type="number"],input[type="text"],select){
+border:1px solid var(--apierp-ui-border);
+border-radius:var(--radius-sm);
+background-color:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+font-family:var(--default-font);
+box-sizing:border-box;
+width:100%;
+min-width:0;
+min-height:34px;
+font-size:13px;
+padding:5px 8px;
+outline:none;
+box-shadow:none;
+transition:border-color .18s ease;
+}
+
+#detalleModalNotifications .barcode-config-form select.form-select-normal{
+padding-right:22px;
+}
+
+#detalleModalNotifications .barcode-config-form select option{
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+}
+
+#detalleModalNotifications .barcode-config-form :is(input[type="number"],input[type="text"],select):focus{
+border-color:var(--orange);
+outline:1px solid var(--orange);
+}
+
+#detalleModalNotifications .barcode-config-form :is(input,select):disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+#detalleModalNotifications .barcode-config-form input[type="checkbox"]{
+accent-color:var(--orange);
+width:16px;
+height:16px;
+}
+
+.barcode-config-form fieldset{
+position:relative;
+border:1px solid var(--apierp-ui-border);
+border-radius:var(--radius-md);
+margin-top:6px;
+padding:8px 10px 10px;
+background:var(--apierp-ui-card);
+min-width:0;
+}
+
+.barcode-config-form legend{
+font-family:var(--heading-font);
+font-size:13px;
+padding:0 6px;
+color:var(--apierp-ui-heading);
+font-weight:700;
+}
+
+.barcode-config-form label.inline{
+display:inline-flex;
+gap:8px;
+align-items:center;
+font-size:13px;
+color:var(--apierp-ui-text);
+}
+
+.barcode-config-form .show-fields-group{
+display:flex;
+flex-wrap:wrap;
+gap:8px 16px;
+}
+
+.barcode-config-form .show-fields-group label{
+font-size:13px;
+}
+
+.barcode-config-actions{
+margin-top:10px;
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+align-items:center;
+justify-content:flex-end;
+}
+
+#detalleModalNotifications .barcode-config-actions .btn{
+padding:8px 14px;
+min-height:38px;
+border-radius:var(--radius-sm);
+border:1px solid var(--apierp-ui-border);
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-heading);
+cursor:pointer;
+font-family:var(--default-font);
+font-weight:700;
+font-size:13px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+box-shadow:none;
+transition:background-color .15s ease,border-color .15s ease;
+}
+
+#detalleModalNotifications .barcode-config-actions #btnGenerateBarcodes{
+background:var(--orange);
+border-color:var(--orange);
+color:var(--black);
+}
+
+#detalleModalNotifications .barcode-config-actions .btn:not(:disabled):hover{
+border-color:var(--orange);
+}
+
+#detalleModalNotifications .barcode-config-actions #btnSaveStickerPreferences:not(:disabled):hover{
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-accent);
+}
+
+#detalleModalNotifications .barcode-config-actions .btn:focus-visible{
+outline:2px solid var(--apierp-ui-accent);
+outline-offset:2px;
+}
+
+#detalleModalNotifications .barcode-config-actions .btn:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.barcode-config-actions .btn span.icon{
+font-size:14px;
+}
+
+/* RESPONSIVE STICKERS */
+@media(max-width:720px){
+.barcode-config-grid,
+.barcode-bar-opts{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+
+@media(max-width:520px){
+.barcode-config-row{
+flex-direction:column;
+align-items:stretch;
+}
+
+.barcode-config-row label{
+min-width:0;
+margin-bottom:2px;
+}
+
+.barcode-config-grid,
+.barcode-bar-opts{
+grid-template-columns:1fr;
+}
+
+.barcode-config-actions .btn{
+flex:1 1 100%;
+}
+}
+
 /* ADD ITEM */
 .newItem_container{
 padding-right: 15px;
@@ -5697,7 +5995,7 @@ box-shadow:none;
 }
 
 #login .welcome_login_btn{
-background:#b63e00;
+background:var(--orange);
 color:var(--white);
 box-shadow:none;
 }

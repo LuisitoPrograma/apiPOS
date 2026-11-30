@@ -1501,6 +1501,7 @@ body.apierp_posShell #div_section_products .products-panel > .d-flex:first-child
 align-items:center;
 gap:4px;
 min-width:0;
+margin-top: 7px;
 }
 
 body.apierp_posShell #div_section_products :is(#btnAddProductFree,#btnScannerItem,#btnAddProduct,#fullscreen-btn){
@@ -2755,7 +2756,17 @@ width: 50%;
 border-radius: 50px;
 }
 #detalleModalPay{
-border-radius: 50px;
+width: min(760px,calc(100% - 24px));
+border-radius:var(--radius-lg);
+padding:16px;
+box-shadow:none;
+}
+#detalleModalPay .modal-content{
+min-width:0;
+}
+#detalleModalPay .container-section-pay{
+width:100%;
+min-width:0;
 }
 #detalleModalLayout{
 width: 100%;
@@ -2803,15 +2814,15 @@ color: #FF5900 !important;
 }
 
 .payment-icon{
-width: 60px;
-height: auto;
+width:44px;
+height:auto;
 }
 
 .custom-label-cart-options{
-text-align: left;
-font-size: 14px;
-color: #888;
-margin-right: 10px;
+text-align:left;
+font-size:14px;
+color:var(--apierp-ui-muted);
+margin-right:10px;
 }
 .input-array-method,
 .select-array-bank,
@@ -2819,34 +2830,45 @@ margin-right: 10px;
 .input-array-operacion,
 .input-array-comision,
 .input-array-totalcomision{
-height: 30px;
-outline: none;
-border-color: #888 !important;
-font-size: 13px !important;
-margin-right: 10px;
+height:30px;
+border-color:var(--apierp-ui-border);
+font-size:13px !important;
+margin-right:10px;
 }
 
 .select-array-other-payment{
-border: none !important;
-color: #080060;
-padding: 0;
-background: none;
+color:var(--apierp-ui-heading);
+background:var(--apierp-ui-surface);
 }
 
 .btnSaveOperacion{
-width: 50%;
-margin: 20px auto;
+width:min(100%,320px);
+min-height:44px;
+margin:16px auto 0;
 }
 
 .icon-pay-calendar{
-color: green;
-font-size: 20px;
+color:var(--apierp-ui-success);
+font-size:20px;
 }
 
+.label-debe-vuelto,
+#detalleModalPay .apipos_paymentTotal{
+margin:0;
+width:100%;
+text-align:center;
+font-size:16px;
+color:var(--apierp-ui-heading);
+overflow-wrap:anywhere;
+}
 .label-debe-vuelto{
-margin-top: 30px;
-text-align: center;
-font-size: 16px;
+margin-top:16px;
+}
+#detalleModalPay .apipos_paymentAmount{
+font-size:clamp(20px,4vw,25px);
+font-weight:700;
+color:var(--apierp-icon-accent);
+font-variant-numeric:tabular-nums;
 }
 
 /* RETORNO AL CATALOGO */
@@ -2890,30 +2912,40 @@ width: 40px;
 margin-right: 10px;
 }
 
-.divs_payments {
-margin-top: 10px;
-margin-bottom: 20px;
+.divs_payments{
+gap:8px;
+margin:8px 0 16px;
 }
 
-.payment-option {
-width: 33.3%;
-text-align: center;
-font-size: 14px;
-border-radius: 5px;
-font-weight: bold;
-margin: 0 10px;
-padding: 10px;
-text-decoration: none;
-transition: background 0.3s, color 0.3s;
-background: var(--apierp-ui-card);
-color: #FF5900;
-border: 1px solid #888;
-align-items: center;
-display: flex;
+.payment-option{
+display:flex;
+flex:1 1 0;
+flex-direction:column-reverse;
+align-items:center;
+justify-content:center;
+gap:6px;
+min-width:0;
+min-height:84px;
+margin:0;
+padding:8px 4px;
+border:1px solid var(--apierp-ui-border);
+border-radius:var(--radius-sm);
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-heading);
+font-size:13px;
+font-weight:600;
+line-height:1.25;
+text-align:center;
+text-decoration:none;
+overflow-wrap:anywhere;
 }
-
-.payment-option:focus{
-border: 2px solid #080060 !important;
+.payment-option:hover{
+border-color:var(--orange);
+background:var(--apierp-ui-surface);
+}
+.payment-option:focus-visible{
+outline:2px solid var(--apierp-icon-accent);
+outline-offset:2px;
 }
 
 .img-modal-pay{
@@ -2930,30 +2962,87 @@ height: auto;
 margin-bottom: 3px;
 }
 
-/* Estilos individuales por tipo de pago */
-.payment-contado {
-margin-left: 50px;
-}
-
-.payment-mixto {
-margin-right: 50px;
-}
-
+/* ESTADO ACTIVO Y PAGO EXCLUSIVO AL CONTADO */
 .apipos_cashOnlyPayments{
 justify-content:center;
 }
 .apipos_cashOnlyPayments .payment-contado{
 flex:0 1 260px;
-width:100%;
-margin:0;
+}
+.payment-option.active-payment{
+background:color-mix(in srgb,var(--apierp-ui-accent) 12%,var(--apierp-ui-card));
+color:var(--apierp-ui-accent);
+border-color:var(--orange);
 }
 
-/* Estilo activo */
-.active-payment {
-background: #f9f5f5 !important;
-color: #FF5900 !important;
-font-weight: bold;
-border: 1px solid #080060;
+/* RESPETAR LA VISIBILIDAD DE LOS MEDIOS DE PAGO */
+#detalleModalPay .d-none{
+display:none !important;
+}
+
+/* DISTRIBUCION DEL FORMULARIO DE PAGO */
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> :is(.input-array-method,.input-array-comision,.apipos_creditDate,[id^="numero-cuotas-"],.select-array-other-payment)):not(.d-none):not(.hidden){
+display:grid !important;
+grid-template-columns:repeat(4,minmax(0,1fr));
+align-items:center;
+gap:8px;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> :is(.input-array-method,.input-array-comision,.apipos_creditDate,[id^="numero-cuotas-"],.select-array-other-payment)) > div{
+display:none;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > :is(label,input,select){
+width:100% !important;
+min-width:0;
+margin:0;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > label{
+overflow-wrap:anywhere;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > :is(input,select){
+min-height:36px;
+padding-inline:6px;
+border-color:var(--apierp-ui-border);
+font-size:13px;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > select.form-select-normal{
+padding-right:20px;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> .input-array-method):not(:has(> .input-array-operacion)) > .select-array-bank{
+grid-column:span 2;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> .input-array-comision) > .input-array-comision{
+grid-column:2;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> .apipos_creditDate):not(.d-none):not(.hidden){
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > :is([id^="numero-cuotas-"],.select-array-other-payment){
+grid-column:span 2;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > .select-array-other-payment{
+max-width:280px;
+}
+
+@media(max-width:600px){
+#detalleModalPay{
+padding:12px;
+border-radius:var(--radius-md);
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> :is(.input-array-method,.input-array-comision,.apipos_creditDate,[id^="numero-cuotas-"],.select-array-other-payment)):not(.d-none):not(.hidden){
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> .apipos_creditDate) > label{
+grid-column:1/-1;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex:has(> .input-array-comision) > .input-array-comision{
+grid-column:auto;
+}
+#detalleModalPay [id^="pay-container-"] .d-flex > [id^="numero-cuotas-"]{
+grid-column:auto;
+}
+#detalleModalPay .payment-option{
+font-size:12px;
+}
 }
 
 /* Estilos solo para la sección del login */
@@ -8591,7 +8680,7 @@ align-items:center;
 flex-wrap:wrap;
 gap:5px;
 min-width:0;
-color:var(--apierp-ui-accent);
+color:var(--orange);
 }
 .apipos-product-price strong{
 font-family:var(--heading-font);
@@ -9016,6 +9105,19 @@ background-color:var(--apierp-ui-card);
 border-color:var(--apierp-ui-border);
 }
 
+/* TIPOGRAFIA UNIFORME DE LOS ITEMS DEL CARRITO */
+body.apierp_posShell #cart-panel .cart-item-principal :is(.cart-item,.cart-item-options,.input-cart-size,.label-cart,.cart-product-note,.a_cart_setAdd,.cart-readonly-subitems-info,.unit_gain_info,.gainMode,.gainInput,.custom-input-cart-options){
+font-size:11px;
+}
+
+body.apierp_posShell #cart-panel .cart-item-principal :is(.cart-readonly-subitems-info,.cart-subitems .a_cart_setAdd){
+color:light-dark(var(--lead),var(--white));
+}
+
+html[data-apierp-theme="dark"] body.apierp_posShell #cart-panel .cart-item-principal :is(.cart-item,.cart-item-options,.input-cart-size,.label-cart,.gainInput,input.custom-input-cart-options,select.custom-input-cart-options,textarea.custom-input-cart-options){
+color:var(--white);
+}
+
 body.apierp_posShell :is(.cart-item,.cart-item-options) input::placeholder{
 color:var(--apierp-ui-muted);
 }
@@ -9147,6 +9249,15 @@ font-size:11px;
 
 body.apierp_posShell #general-options .general-options :is(input,select,textarea,button,label,.apipos_monedaTriggerLabel,.fsy_country_prefix_text){
 font-size:inherit;
+}
+
+body.apierp_posShell #general-options .general-options :is(input.custom-input-cart-options:not([type="hidden"]),select.form-select-normal,.apipos_monedaTriggerLabel,.fsy_country_prefix_text){
+color:light-dark(var(--lead),var(--white));
+}
+
+body.apierp_posShell #general-options .general-options input.custom-input-cart-options::placeholder{
+color:inherit;
+opacity:1;
 }
 
 body.apierp_posShell #general-options label{

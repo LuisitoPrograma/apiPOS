@@ -1,11 +1,11 @@
 /* css/apierp_pipeline.css */
 :root {
---pipeline_bg_primary: var(--transparent);
---pipeline_bg_secondary: var(--white);
---pipeline_bg_soft: #fff7f2;
---pipeline_text_primary: var(--blue);
---pipeline_text_secondary: #667085;
---pipeline_border_color: #e5e7eb;
+--pipeline_bg_primary:var(--apierp-ui-page);
+--pipeline_bg_secondary:var(--apierp-ui-card);
+--pipeline_bg_soft:var(--apierp-ui-surface);
+--pipeline_text_primary:var(--apierp-ui-text);
+--pipeline_text_secondary:var(--apierp-ui-muted);
+--pipeline_border_color:var(--apierp-ui-border);
 
 --pipeline_accent: var(--orange);
 --pipeline_accent_hover: #e65000;
@@ -28,14 +28,12 @@ margin: 0;
 padding: 0;
 }
 
-body {
-font-family: 'Roboto', system-ui, -apple-system, sans-serif;
-background:
-radial-gradient(circle at top left, rgba(255,89,0,0.10), transparent 28%),
-linear-gradient(135deg, #fff7f2 0%, #f7f7fb 45%, #eef2ff 100%);
-min-height: 100vh;
-color: var(--pipeline_text_primary);
-line-height: 1.6;
+body{
+font-family:var(--default-font);
+background:var(--pipeline_bg_primary);
+min-height:100vh;
+color:var(--pipeline_text_primary);
+line-height:1.6;
 }
 
 /* Header mejorado */

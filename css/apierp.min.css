@@ -13830,3 +13830,34 @@ body.medical42_modalOpen{overflow:hidden}
 .shiftconsolidate_footer button:disabled{opacity:.5;cursor:not-allowed}
 .shiftconsolidate_dialog[data-busy="1"] .shiftconsolidate_tableWrap{pointer-events:none;opacity:.7}
 @media(max-width:600px){.shiftconsolidate_header{padding:14px}.shiftconsolidate_header h2{font-size:17px}.shiftconsolidate_tableWrap{padding:8px}.shiftconsolidate_footer{padding:12px}}
+
+/* IDENTIFICADOR DE ANTICIPOS EN REPORTES */
+.inst_advanceLabel{
+display:inline-flex;
+align-items:center;
+padding:3px 9px;
+border:1px solid var(--apierp-ui-accent);
+border-radius:8px;
+color:var(--apierp-ui-accent);
+background:var(--apierp-ui-surface);
+font-weight:600;
+}
+.rptadvance_label{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-width:38px;
+padding:3px 9px;
+border:1px solid var(--apierp-ui-border);
+border-radius:8px;
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-muted);
+font-size:12px;
+font-weight:600;
+}
+
+.rptadvance_active{
+color:var(--apierp-ui-success);
+border-color:var(--apierp-ui-success);
+background:var(--apierp-ui-card);
+}

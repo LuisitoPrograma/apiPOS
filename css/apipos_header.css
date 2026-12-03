@@ -246,7 +246,7 @@ padding:5px 2px;
 border:0;
 border-radius:0;
 background:transparent;
-color:var(--apierp-ui-text);
+color:var(--apierp-ui-muted);
 font-size:13px;
 text-align:center;
 }
@@ -256,7 +256,7 @@ text-align:center;
 #setWarehouseId option,
 #setFloorId option{
 background:var(--apierp-ui-card);
-color:var(--apierp-ui-text);
+color:var(--apierp-ui-muted);
 }
 
 /* ==============================

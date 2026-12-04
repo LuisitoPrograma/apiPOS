@@ -488,10 +488,10 @@ box-shadow:0 3px 10px rgba(15,23,42,.04);
 .userPerm_groupTitle{
 margin:0 0 12px;
 padding-bottom:9px;
-border-bottom:1px solid #edf0f4;
+border-bottom:1px solid var(--apierp-ui-border);
 font-size:13px;
 font-weight:800;
-color:var(--blue);
+color:var(--apierp-ui-heading);
 }
 
 .userPerm_groupList{
@@ -1451,12 +1451,12 @@ width: 360px;
 max-width: calc(100% - 32px);
 z-index: 99999;
 font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-box-shadow: 0 10px 30px rgba(3,6,18,0.25);
-border-radius: 12px;
-overflow: hidden;
-background: linear-gradient(180deg, #ffffff, #fbfbff);
-color: #0b0b0b;
-border: 1px solid rgba(8,0,96,0.06);
+box-shadow:none;
+border-radius:12px;
+overflow:hidden;
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+border:1px solid var(--apierp-ui-border);
 }
 
 /* Header */
@@ -1570,6 +1570,49 @@ background: linear-gradient(90deg,#080060,#FF5900);
 -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M9.29 16.29L4.7 11.7l1.41-1.41L9.29 13.46l8.59-8.59L19.29 6.3z"/></svg>') no-repeat center;
 mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M9.29 16.29L4.7 11.7l1.41-1.41L9.29 13.46l8.59-8.59L19.29 6.3z"/></svg>') no-repeat center;
 border-radius:50%;
+}
+
+/* PALETA DEL NOTIFICADOR OFFLINE */
+#offlineSyncNotifier :is(.ns_header,.ns_footer){
+background:var(--apierp-ui-surface);
+}
+
+#offlineSyncNotifier :is(.ns_title,.ns_percent,.ns_link){
+color:var(--apierp-ui-heading);
+}
+
+#offlineSyncNotifier :is(.ns_small,.ns_btn){
+color:var(--apierp-ui-text);
+}
+
+#offlineSyncNotifier .ns_title svg path{
+fill:var(--apierp-icon-ink);
+}
+
+#offlineSyncNotifier .ns_btn:hover{
+background:var(--apierp-ui-card);
+}
+
+#offlineSyncNotifier .ns_spinner{
+border-color:var(--apierp-ui-border);
+border-top-color:var(--apierp-ui-accent);
+}
+
+#offlineSyncNotifier .ns_progressWrap{
+background:var(--apierp-ui-border);
+}
+
+#offlineSyncNotifier :is(.ns_progressBar,.ns_doneIcon){
+background:var(--orange);
+}
+
+#offlineSyncNotifier .ns_list{
+border-color:var(--apierp-ui-border);
+}
+
+#offlineSyncNotifier .ns_chip{
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-text);
 }
 
 /* RESPONSIVE */

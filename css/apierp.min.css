@@ -5321,13 +5321,13 @@ display:inline-flex;
 align-items:center;
 gap:4px;
 padding:3px 7px;
+border:1px solid var(--orange);
 border-radius:999px;
-background:var(--orange);
-color:var(--white);
+background:light-dark(#fff,var(--apierp-ui-card));
+color:var(--blue);
 font-size:9.5px;
 font-weight:700;
 line-height:1.2;
-box-shadow:0 2px 7px rgba(15,23,42,.08);
 }
 
 .inst_installmentAlertText{
@@ -5373,13 +5373,15 @@ text-align:center;
 }
 
 .inst_statusPaid{
-background:rgba(16,149,0,.08);
-color:var(--green);
+background:var(--green);
+border-color:var(--green);
+color:#151515;
 }
 
 .inst_statusPending{
-background:rgba(255,89,0,.08);
-color:var(--orange);
+background:var(--orange);
+border-color:var(--orange);
+color:#151515;
 }
 
 .inst_metrics{
@@ -5711,6 +5713,10 @@ border-radius:8px;
 background:var(--apierp-ui-card);
 cursor:pointer;
 transition:transform .12s ease,border-color .12s ease,background-color .12s ease,opacity .12s ease;
+}
+
+.inst_cardIconButton[hidden]{
+display:none;
 }
 
 .inst_cardIconButton:hover:not(:disabled){

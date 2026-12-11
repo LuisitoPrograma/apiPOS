@@ -29,6 +29,52 @@ button:not(:disabled){cursor:pointer;}
 textarea{resize:vertical;}
 [hidden]{display:none!important;}
 
+/* APIPOS - CONTACTOS DE OPERACION */
+.apipos_contactHost{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;}
+.apipos_contactGroup{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.apipos_contactHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--apierp-ui-heading);font-size:13px;}
+.apipos_contactRow{display:flex;align-items:center;gap:6px;min-width:0;}
+.apipos_contactRow .apipos_contactInput{flex:1;min-width:0;width:100%;min-height:36px;margin:0!important;border:1px solid var(--apierp-ui-border);border-radius:10px;background:var(--apierp-ui-card);color:var(--apierp-ui-text);}
+.apipos_contactPrefix{flex:0 0 66px;width:66px;min-height:36px;padding:5px;border:1px solid var(--apierp-ui-border);border-radius:10px;background:var(--apierp-ui-card);color:var(--apierp-ui-text);font-size:12px;}
+input.apipos_contactPrefix{text-align:center;font-variant-numeric:tabular-nums;}
+.apipos_contactButton{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:6px;border:1px solid var(--apierp-ui-border);border-radius:10px;background:var(--apierp-ui-surface);color:var(--apierp-ui-accent);cursor:pointer;}
+.apipos_contactButton svg{width:17px;height:17px;pointer-events:none;}
+.apipos_contactButton:disabled{opacity:.4;cursor:not-allowed;}
+.apipos_contactCaption{font-size:11px;line-height:1.45;color:var(--apierp-ui-muted);}
+
+/* APIPOS - MODAL DELIVERY */
+.apipos_deliveryEdit{display:flex;align-items:center;justify-content:center;width:100%;min-height:25px;margin-top:3px;padding:2px 5px;border:1px solid var(--apierp-ui-border);border-radius:8px;background:var(--apierp-ui-card);color:var(--apierp-ui-accent);}
+.apipos_deliveryEdit svg{width:19px;height:19px;pointer-events:none;}
+
+#modal_opt_root .apipos_deliveryOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.42);}
+#modal_opt_root .apipos_deliveryDialog{display:flex;flex-direction:column;width:min(100%,580px);max-height:92vh;max-height:92dvh;min-height:0;overflow:hidden;border:1px solid var(--apierp-ui-border);border-radius:24px;background:var(--apierp-ui-card);color:var(--apierp-ui-text);}
+#modal_opt_root .apipos_deliveryHeader{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--apierp-ui-border);}
+#modal_opt_root .apipos_deliveryHeader h2{flex:1;min-width:0;margin:0;font-size:21px;color:var(--apierp-ui-heading);}
+#modal_opt_root .apipos_deliveryIcon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border:1px solid var(--apierp-ui-border);border-radius:14px;background:var(--apierp-ui-surface);color:var(--apierp-ui-accent);}
+#modal_opt_root .apipos_deliveryIcon svg{width:30px;height:30px;}
+#modal_opt_root .apipos_deliveryClose{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:8px;border:1px solid var(--apierp-ui-border);border-radius:12px;background:var(--apierp-ui-card);color:var(--apierp-ui-accent);}
+#modal_opt_root .apipos_deliveryClose svg{width:20px;height:20px;}
+#modal_opt_root .apipos_deliveryBody{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;padding:14px;overflow-y:auto;overscroll-behavior:contain;}
+#modal_opt_root .apipos_deliveryBody>.modal_opt_card{display:block;flex:0 0 auto;width:100%;min-width:0;max-width:none;margin:0;}
+#modal_opt_root .apipos_deliveryDetails{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--apierp-ui-border);border-radius:16px;background:var(--apierp-ui-card);}
+#modal_opt_root .apipos_deliveryField{display:flex;flex-direction:column;gap:5px;margin:0;color:var(--apierp-ui-heading);font-size:13px;font-weight:600;}
+#modal_opt_root .apipos_deliveryField input,
+#modal_opt_root .apipos_deliveryField textarea{width:100%;min-height:38px;padding:9px 12px;border:1px solid var(--apierp-ui-border);border-radius:10px;background:var(--apierp-ui-card);color:var(--apierp-ui-text);font-size:14px;font-weight:400;}
+#modal_opt_root .apipos_deliveryField textarea{min-height:80px;resize:vertical;}
+#modal_opt_root .apipos_deliveryFooter{display:flex;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--apierp-ui-border);background:var(--apierp-ui-card);}
+#modal_opt_root .apipos_deliveryDone{width:100%;min-height:42px;padding:10px 16px;border:1px solid var(--orange);border-radius:12px;background:var(--orange);color:#fff;font-size:14px;font-weight:700;}
+#modal_opt_root .apipos_deliveryBody [id^="map_select_container_"]{max-height:45vh;}
+#modal_opt_root .apipos_deliveryField :is(input,textarea):focus-visible,
+#modal_opt_root .apipos_contactRow :is(input,select):focus-visible{outline:2px solid var(--apierp-ui-accent);outline-offset:1px;}
+
+@media(max-width:600px){
+#modal_opt_root .apipos_deliveryOverlay{padding:8px;}
+#modal_opt_root .apipos_deliveryDialog{border-radius:18px;max-height:95vh;max-height:95dvh;}
+#modal_opt_root .apipos_deliveryBody{padding:10px;gap:10px;}
+#modal_opt_root .apipos_deliveryHeader{padding:12px;}
+#modal_opt_root .apipos_deliveryDetails{padding:10px;}
+}
+
 /* DISTRIBUCION */
 .d-none{display:none!important;}
 .d-flex{display:flex!important;}

@@ -1705,6 +1705,17 @@ cursor: pointer;
 color:var(--text-muted);
 font-size:12px;
 }
+button.apipos_discountModeLabel{
+appearance:none;
+background:transparent;
+border:0;
+padding:0;
+margin:0;
+font-family:inherit;
+font-weight:inherit;
+line-height:inherit;
+cursor:pointer;
+}
 .apipos_cartSaveBtn{
 display:inline-flex;
 align-items:center;

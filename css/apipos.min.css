@@ -8901,35 +8901,6 @@ background:var(--apierp-ui-card);
 color:var(--apierp-ui-text);
 }
 
-/* CHECK VISUAL DE CATEGORIAS Y MARCAS APIPOS */
-body.apierp_posShell #navmenu .pos-category-brand-badge{
-position:relative;
-border:1px solid var(--apierp-ui-muted);
-border-radius:4px;
-background:var(--apierp-ui-card);
-color:var(--orange);
-}
-body.apierp_posShell #navmenu .pos-category-brand-badge::after{
-content:"";
-width:5px;
-height:8px;
-border-right:2px solid currentColor;
-border-bottom:2px solid currentColor;
-transform:translateY(-1px) rotate(45deg);
-opacity:0;
-}
-body.apierp_posShell #navmenu .pos-category-brand-selected,
-body.apierp_posShell #navmenu .pos-category-brand-selected:hover{
-background:var(--orange);
-}
-body.apierp_posShell #navmenu .pos-category-brand-selected .pos-category-brand-badge{
-background:var(--apierp-ui-card);
-border-color:var(--orange);
-}
-body.apierp_posShell #navmenu .pos-category-brand-selected .pos-category-brand-badge::after{
-opacity:1;
-}
-
 /* TARJETAS DE PRODUCTOS APIPOS */
 #divItemNoFlex.apipos-products-grid{
 display:grid !important;
@@ -8963,7 +8934,7 @@ height:100%;
 min-width:0;
 margin:0;
 padding:10px;
-border:1px solid var(--apierp-ui-border);
+border:2px solid color-mix(in srgb,var(--apierp-ui-text) 24%,transparent);
 border-radius:var(--radius-md);
 background:var(--apierp-ui-card);
 color:var(--apierp-ui-text);
@@ -10261,7 +10232,6 @@ align-items:center;
 justify-content:center;
 }
 
-#apipos_mobileBrand .header-a-brand,
 #apipos_mobileBrand .profile-img{
 min-width:0;
 display:flex;
@@ -10394,28 +10364,9 @@ border-radius:9px;
 background:var(--apierp-ui-card);
 }
 
-#apipos_mobileFilterSlot .pos-category-brand-text{
-font-size:11px;
-font-weight:600;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-
-#apipos_mobileFilterSlot .pos-category-brand-badge{
-width:13px;
-height:13px;
-min-width:13px;
-font-size:8px;
-}
-
 #apipos_mobileFilterSlot .pos-category-brand-selected{
 background:var(--apierp-ui-accent);
 border-color:var(--apierp-ui-accent);
-}
-
-#apipos_mobileFilterSlot .pos-category-brand-selected .pos-category-brand-text{
-color:light-dark(var(--white),var(--black));
 }
 
 #apipos_mobileFilterSlot .pos-category-brand-filter-box{

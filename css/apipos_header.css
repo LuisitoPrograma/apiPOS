@@ -208,8 +208,24 @@ border-right:1px solid var(--apierp-ui-border);
 background:light-dark(var(--apierp-ui-page),var(--apierp-ui-card));
 }
 .header-a-brand{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:2px;
+min-width:0;
 background:transparent;
 border-bottom:1px solid var(--apierp-ui-border);
+}
+
+.apipos_companyDoc{
+max-width:100%;
+font-size:10px;
+font-weight:400;
+line-height:1.25;
+text-align:center;
+color:var(--apierp-ui-muted);
+overflow-wrap:anywhere;
 }
 .navmenu{
 height: 0;
@@ -282,31 +298,19 @@ display: none;
 }
 
 .pos-category-brand-badge{
-width: 16px;
-height: 16px;
-min-width: 16px;
-border-radius: 50%;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-font-size: 9px;
-font-weight: 700;
-line-height: 1;
-}
-
-.pos-category-brand-badge-category{
-background: #eef2ff;
-color: #4338ca;
-}
-
-.pos-category-brand-badge-marca{
-background: #ecfdf5;
-color: #047857;
+width:14px;
+height:14px;
+flex:0 0 14px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+color:var(--apierp-ui-muted);
+line-height:0;
 }
 
 .pos-category-brand-text{
 min-width:0;
-font-size:12px;
+font-size:11px;
 line-height:1.3;
 color:var(--apierp-ui-text);
 white-space:nowrap;
@@ -323,13 +327,9 @@ background:var(--apierp-ui-surface);
 background:var(--apierp-ui-accent);
 }
 
-.pos-category-brand-selected .pos-category-brand-text{
-color:light-dark(var(--white),var(--black));
-font-weight:700;
-}
-
+.pos-category-brand-selected .pos-category-brand-text,
 .pos-category-brand-selected .pos-category-brand-badge{
-background:var(--apierp-ui-card);
+color:light-dark(var(--white),var(--black));
 }
 
 .pos-category-brand-empty{
@@ -337,16 +337,6 @@ padding:8px;
 font-size:12px;
 color:var(--apierp-ui-muted);
 text-align:center;
-}
-
-html[data-apierp-theme="dark"] .pos-category-brand-badge-category{
-background:var(--apierp-ui-surface);
-color:var(--apierp-icon-ink);
-}
-
-html[data-apierp-theme="dark"] .pos-category-brand-badge-marca{
-background:var(--apierp-ui-surface);
-color:var(--apierp-ui-success);
 }
 
 .categorias-img{

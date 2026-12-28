@@ -1,6 +1,17 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json");
+header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-store');
+
+function apipos_localReply(bool $success,array $confirmed=[],array $conflicts=[]): void{
+$origin = $_POST['setParentOrigin'] ?? '';
+if(!is_string($origin) || !preg_match('~\Ahttps?://(?:[a-z0-9.-]+|\[[0-9a-f:]+\])(?::[0-9]{1,5})?\z~i',$origin)){
+http_response_code(400);
+return;
+}
+$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR;
+$data = ['type'=>'apipos_windowsSaved','success'=>$success,'setConfirmedWindowIds'=>$confirmed,'setConflictWindowIds'=>$conflicts];
+echo '<!doctype html><meta charset="utf-8"><script>window.parent.postMessage('.json_encode($data,$flags).','.json_encode($origin,$flags).');</script>';
+}
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
@@ -20,14 +31,14 @@ return $dt->setTimezone($local)->format('Y-m-d H:i:s.u');
 }
 
 if(!isset($_POST['setWindows'])){
-echo json_encode(['success' => false, 'message' => 'Param Error.']);
+apipos_localReply(false);
 exit;
 }
 
 $apipos_windows = is_string($_POST['setWindows']) ? json_decode($_POST['setWindows'], true) : null;
 
 if(!is_array($apipos_windows) || !array_is_list($apipos_windows)){
-echo json_encode(['success' => false, 'message' => 'Invalid JSON.']);
+apipos_localReply(false);
 exit;
 }
 
@@ -64,6 +75,9 @@ return $value;
 };
 
 $apipos_index = [];
+$apipos_confirmed = [];
+$apipos_conflicts = [];
+$apipos_seen = [];
 
 foreach($apipos_existing as $apipos_window){
 if(!is_array($apipos_window) || !isset($apipos_window['setWindowId'])) throw new RuntimeException('Invalid stored window.');
@@ -90,10 +104,44 @@ $apipos_base = apipos_localVersion($apipos_window['setLastDateUpdateBase'] ?? nu
 $apipos_oldWindow = $apipos_index[$apipos_id] ?? null;
 $apipos_oldBase = $apipos_oldWindow && isset($apipos_oldWindow['setLastDateUpdateBase']) ? apipos_localVersion($apipos_oldWindow['setLastDateUpdateBase']) : '';
 
-//LA CONFIRMACION CENTRAL PREVALECE SOBRE LA FECHA PROVISIONAL
-if(!$apipos_oldWindow || $apipos_revision > $apipos_existingRevision || ($apipos_revision === $apipos_existingRevision && ($apipos_base > $apipos_oldBase || ($apipos_base === $apipos_oldBase && $apipos_version > apipos_localVersion($apipos_oldWindow['setLastDateUpdate'] ?? null))))){
-$apipos_index[$apipos_id] = $apipos_clean($apipos_window);
+if(isset($apipos_seen[$apipos_id])) throw new DomainException('Duplicate window.');
+$apipos_seen[$apipos_id] = true;
+$apipos_expected = apipos_localVersion($apipos_window['setLastDateUpdateLanBase'] ?? null);
+unset($apipos_window['setLastDateUpdateLanBase'],$apipos_window['apipos_lanVersion'],$apipos_window['apipos_lanReceivedVersion'],$apipos_window['apipos_lanConflict']);
+$apipos_window = $apipos_clean($apipos_window);
+
+//LAS VERSIONES CENTRALES MAS RECIENTES TIENEN PRIORIDAD
+if(!$apipos_oldWindow || $apipos_revision > $apipos_existingRevision || ($apipos_revision === $apipos_existingRevision && $apipos_base > $apipos_oldBase)){
+$apipos_index[$apipos_id] = $apipos_window;
+$apipos_confirmed[] = $apipos_id;
+continue;
 }
+
+if($apipos_revision < $apipos_existingRevision || $apipos_base < $apipos_oldBase){
+if($apipos_version !== $apipos_base) $apipos_conflicts[] = $apipos_id;
+continue;
+}
+
+$apipos_oldVersion = apipos_localVersion($apipos_oldWindow['setLastDateUpdate'] ?? null);
+
+//NO SUSTITUIR CAMBIOS PROVISIONALES CON UNA COPIA CENTRAL ANTERIOR
+if($apipos_version === $apipos_base && $apipos_oldVersion !== $apipos_oldBase) continue;
+
+//RECONOCER EL MISMO SNAPSHOT SIN VOLVER A ESCRIBIRLO
+if($apipos_version === $apipos_oldVersion){
+if($apipos_window === $apipos_oldWindow || ($apipos_version === $apipos_base && $apipos_oldVersion === $apipos_oldBase)) $apipos_confirmed[] = $apipos_id;
+else $apipos_conflicts[] = $apipos_id;
+continue;
+}
+
+//DOS TERMINALES QUE PARTIERON DEL MISMO ESTADO NO SE SOBRESCRIBEN
+if($apipos_expected !== $apipos_oldVersion){
+$apipos_conflicts[] = $apipos_id;
+continue;
+}
+
+$apipos_index[$apipos_id] = $apipos_window;
+$apipos_confirmed[] = $apipos_id;
 }
 
 //REEMPLAZO ATOMICO SIN TRUNCAR EL ARCHIVO ORIGINAL
@@ -104,12 +152,12 @@ if($apipos_tmp === false || @file_put_contents($apipos_tmp, $apipos_json) !== st
 
 $apipos_tmp = null;
 
-echo json_encode(['success' => true, 'message' => 'Successfully.']);
+apipos_localReply(true,$apipos_confirmed,$apipos_conflicts);
 
 }catch(Throwable $e){
 
 error_log('[apipos-local] ' . $e->getMessage());
-echo json_encode(['success' => false, 'message' => 'Data Save Error.']);
+apipos_localReply(false);
 
 }finally{
 
@@ -122,6 +170,6 @@ fclose($apipos_lock);
 }
 
 }else{
-echo json_encode(['success' => false, 'message' => 'Method Error.']);
+apipos_localReply(false);
 }
 ?>

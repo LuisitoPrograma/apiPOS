@@ -8562,6 +8562,11 @@ white-space:nowrap;
 background:var(--green);
 }
 
+.erpCal_legendDot--reservation,
+.erpCal_event--reservation .erpCal_eventDot{
+background:light-dark(#b98000,#f5ce62);
+}
+
 .erpCal_legendDot--receivable,
 .erpCal_event--receivable .erpCal_eventDot{
 background:#0b7a75;
@@ -8590,6 +8595,12 @@ cursor:default;
 background:rgba(16,149,0,.08);
 border-color:rgba(16,149,0,.16);
 color:#0b6c00;
+}
+
+.erpCal_event--reservation{
+background:light-dark(#fff3d4,#3a3322);
+border-color:light-dark(#e1c278,#806b39);
+color:light-dark(#795400,#f5ce62);
 }
 
 .erpCal_event--receivable{
@@ -8623,6 +8634,10 @@ opacity:.78;
 
 .erpCal_listItem--birthday{
 border-left:3px solid var(--green);
+}
+
+.erpCal_listItem--reservation{
+border-left:3px solid light-dark(#b98000,#f5ce62);
 }
 
 .erpCal_listItem--receivable{
@@ -8668,22 +8683,24 @@ color:var(--lead);
 
 .erpCal_dayChoiceActions{
 display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
+grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
 gap:10px;
-margin-top:10px;
+margin-top:14px;
 }
 
 .erpCal_choiceButton{
 min-width:0;
-min-height:94px;
+min-height:132px;
 display:flex;
 flex-direction:column;
-justify-content:center;
-gap:5px;
-padding:14px;
-border:1px solid rgba(8,0,96,.12);
-border-radius:16px;
+align-items:flex-start;
+justify-content:flex-start;
+gap:8px;
+padding:16px;
+border:1px solid var(--apierp-ui-border);
+border-radius:18px;
 background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
 font:inherit;
 text-align:left;
 cursor:pointer;
@@ -8691,18 +8708,37 @@ transition:background-color .14s ease,border-color .14s ease;
 }
 
 .erpCal_choiceButton:hover{
-border-color:rgba(255,89,0,.34);
-background:rgba(255,89,0,.035);
+border-color:var(--apierp-ui-accent);
+background:var(--apierp-ui-surface);
+}
+
+.erpCal_choiceIcon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:42px;
+height:42px;
+border:1px solid var(--apierp-ui-border);
+border-radius:13px;
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-accent);
+}
+
+.erpCal_choiceIcon svg{
+width:24px;
+height:24px;
 }
 
 .erpCal_choiceButton strong{
-font-size:12px;
-color:var(--blue);
+font-size:14px;
+font-weight:700;
+color:var(--apierp-ui-heading);
 }
 
 .erpCal_choiceButton span{
-font:10px/1.4 'Raleway',sans-serif;
-color:var(--lead);
+font-size:12px;
+line-height:1.5;
+color:var(--apierp-ui-muted);
 }
 
 .erpCal_choiceButton:focus-visible,
@@ -8749,6 +8785,10 @@ border-left-color:var(--blue);
 
 .erpCal_eventCard--birthday{
 border-left-color:var(--green);
+}
+
+.erpCal_eventCard--reservation{
+border-left-color:light-dark(#b98000,#f5ce62);
 }
 
 .erpCal_eventCard--receivable{

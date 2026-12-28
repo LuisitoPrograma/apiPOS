@@ -54,11 +54,20 @@ $apipos_existing = json_decode($apipos_raw, true, 512, JSON_THROW_ON_ERROR);
 if(!is_array($apipos_existing) || !array_is_list($apipos_existing)) throw new RuntimeException('Invalid stored data.');
 }
 
+//NO CONSERVAR CREDENCIALES COMERCIALES EN LA CACHE LAN
+$apipos_clean = static function(array $value) use (&$apipos_clean): array{
+foreach($value as $key=>$item){
+if(in_array($key,['setToken','setAuthToken','setWebhook','setUserPassword','setUserPassw','pdfBlob'],true)) unset($value[$key]);
+else if(is_array($item)) $value[$key]=$apipos_clean($item);
+}
+return $value;
+};
+
 $apipos_index = [];
 
 foreach($apipos_existing as $apipos_window){
 if(!is_array($apipos_window) || !isset($apipos_window['setWindowId'])) throw new RuntimeException('Invalid stored window.');
-$apipos_index[(string)$apipos_window['setWindowId']] = $apipos_window;
+$apipos_index[(string)$apipos_window['setWindowId']] = $apipos_clean($apipos_window);
 }
 
 foreach($apipos_windows as $apipos_window){
@@ -77,8 +86,13 @@ if($apipos_revision === false) throw new DomainException('Invalid layout revisio
 
 $apipos_existingRevision = (int)($apipos_index[$apipos_id]['setLayoutRevision'] ?? 0);
 
-if(!isset($apipos_index[$apipos_id]) || $apipos_revision > $apipos_existingRevision || ($apipos_revision === $apipos_existingRevision && $apipos_version > apipos_localVersion($apipos_index[$apipos_id]['setLastDateUpdate'] ?? null))){
-$apipos_index[$apipos_id] = $apipos_window;
+$apipos_base = apipos_localVersion($apipos_window['setLastDateUpdateBase'] ?? null);
+$apipos_oldWindow = $apipos_index[$apipos_id] ?? null;
+$apipos_oldBase = $apipos_oldWindow && isset($apipos_oldWindow['setLastDateUpdateBase']) ? apipos_localVersion($apipos_oldWindow['setLastDateUpdateBase']) : '';
+
+//LA CONFIRMACION CENTRAL PREVALECE SOBRE LA FECHA PROVISIONAL
+if(!$apipos_oldWindow || $apipos_revision > $apipos_existingRevision || ($apipos_revision === $apipos_existingRevision && ($apipos_base > $apipos_oldBase || ($apipos_base === $apipos_oldBase && $apipos_version > apipos_localVersion($apipos_oldWindow['setLastDateUpdate'] ?? null))))){
+$apipos_index[$apipos_id] = $apipos_clean($apipos_window);
 }
 }
 

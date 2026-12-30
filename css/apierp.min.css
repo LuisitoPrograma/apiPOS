@@ -10691,6 +10691,145 @@ outline:2px solid var(--apierp-ui-accent);
 outline-offset:2px;
 }
 
+/* TRANSFERENCIAS BANCARIAS */
+
+#rptbt_modal{
+width:min(660px,calc(100% - 24px));
+max-width:660px;
+max-height:92dvh;
+padding:0;
+box-sizing:border-box;
+border:1px solid var(--apierp-ui-border);
+border-radius:24px;
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+font-family:var(--default-font,system-ui);
+overflow:hidden;
+color-scheme:light;
+}
+
+#rptbt_modal[open]{
+display:flex;
+flex-direction:column;
+animation:rptbank_enter .2s ease-out;
+}
+
+html[data-apierp-theme="dark"] #rptbt_modal{
+color-scheme:dark;
+}
+
+#rptbt_modal::backdrop{
+background:rgba(0,0,0,.6);
+}
+
+.rptbt_form{
+display:flex;
+flex-direction:column;
+flex:1;
+min-height:0;
+margin:0;
+}
+
+.rptbt_form .rptbank_body{
+flex:1;
+}
+
+#rptbt_modal .rptcrud_field label{
+color:var(--apierp-ui-text);
+}
+
+#rptbt_modal .rptcrud_field input,
+#rptbt_modal .rptcrud_field select,
+#rptbt_modal .rptcrud_field textarea{
+min-height:44px;
+border:1px solid var(--apierp-ui-border);
+background:var(--apierp-ui-card);
+color:var(--apierp-ui-text);
+border-radius:12px;
+}
+
+#rptbt_modal .rptcrud_field input:focus,
+#rptbt_modal .rptcrud_field select:focus,
+#rptbt_modal .rptcrud_field textarea:focus{
+outline:2px solid var(--apierp-ui-accent);
+outline-offset:1px;
+}
+
+#rptbt_modal .rptcrud_field input[readonly],
+#rptbt_modal .rptcrud_field select:disabled{
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-muted);
+opacity:1;
+}
+
+.rptbt_summary{
+margin:16px 0 0;
+padding:12px;
+border:1px solid var(--apierp-ui-border);
+border-radius:12px;
+background:var(--apierp-ui-surface);
+color:var(--apierp-ui-heading);
+font-size:13px;
+font-weight:600;
+overflow-wrap:anywhere;
+}
+
+.rptbt_summary:empty,
+.rptbt_status:empty{
+display:none;
+}
+
+.rptbt_status{
+margin:12px 0 0;
+color:var(--apierp-ui-text);
+font-size:13px;
+line-height:1.5;
+}
+
+#rptbt_modal .rptbank_footer{
+justify-content:flex-end;
+}
+
+#rptbt_modal .rptbt_save{
+min-width:120px;
+background:var(--apierp-ui-accent);
+border-color:var(--apierp-ui-accent);
+color:#fff;
+}
+
+#rptbt_modal button:focus-visible{
+outline:2px solid var(--apierp-ui-accent);
+outline-offset:2px;
+}
+
+@media(max-width:600px){
+
+#rptbt_modal{
+width:calc(100% - 16px);
+max-height:94dvh;
+border-radius:18px;
+}
+
+#rptbt_modal .rptcrud_grid{
+grid-template-columns:1fr;
+gap:12px;
+}
+
+#rptbt_modal .rptbank_footer button{
+flex:1;
+min-width:0;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+#rptbt_modal[open]{
+animation:none;
+}
+
+}
+
 /* KARDEX DE CUENTAS BANCARIAS */
 
 #rptbank_historyModal{
